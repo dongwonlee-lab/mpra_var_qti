@@ -23,13 +23,14 @@ Disigner), and Jupyter Notebooks for MPRAalyze analyses in R.
 
 ## MPRA Variant Designer
 
-There are four scripts in our MPRA Variant Designer tool developed in this
+There are five scripts in our MPRA Variant Designer tool developed in this
 manuscript.
 
  1. `extract_mpra_elements.py`
- 2. `gen_mpra_barcodes.py`
- 3. `select_mpra_barcodes.py`
- 4. `make_mpra_oligo.py`
+ 2. `modify_re_sites.py` (optional)
+ 3. `gen_mpra_barcodes.py`
+ 4. `select_mpra_barcodes.py`
+ 5. `make_mpra_oligo.py`
 
 These scripts are used to generate the MPRA sequence oligos for testing
 variant effects on enhancer activity, and can be found in
@@ -97,6 +98,65 @@ chr1_6147340_rs11584419_A_C_ref TGTCCAACTCCCACTGCCTGACTCACAGTTACTGCCTCGGTGGCTGCC
 chr1_6147340_rs11584419_A_C_alt TGTCCAACTCCCACTGCCTGACTCACAGTTACTGCCTCGGTGGCTGCCTCCTGGCTCCATGAGGCGCCCACGCACCCCGGCTGGGCACGTGGTACACATCATATGATGGAGAAGTGCCCATTTCATGCC
 ...
 ```
+
+### (Optional) Modify restriction enzyme sites in test elements
+
+Restriction enzyme (RE) sites within test sequences can prevent successful
+amplification of the MPRA library. `modify_re_sites.py` scans each element
+sequence (flanked by the primer-adjacent sequences) for RE sites and removes
+them by mutating a single nucleotide. Variant pairs where the ref and alt
+alleles differ in their RE site positions are excluded from the output, since
+modifying one allele independently could introduce sequence biases between
+paired ref/alt elements.
+
+**Default mode** (mutate): scans elements for RE sites and mutates them
+in-place. Variant pairs whose ref and alt alleles have different RE site
+positions are excluded.
+
+**Remove mode** (`--remove-re-elements` / `-x`): any element that contains an
+RE site in either allele is removed from the output without modification.
+
+```
+Usage: modify_re_sites.py [-h] [-r RESITE1] [-n NT1] [-p POS1] [-R RESITE2] [-N NT2] [-P POS2]
+                          [-l LEFT_FLANKING] [-f RIGHT_FLANKING] [-o OUTPUT] [-x] [-v]
+                          mpra_construct_file
+
+refine the mpra construct sequence data by scanning and mutating restriction enzyme sites
+
+positional arguments:
+  mpra_construct_file   mpra construct file. It is an output of extract_mpra_elements.py
+
+options:
+  -h, --help            show this help message and exit
+  -r RESITE1, --resite1 RESITE1
+                        set the 1st re site (default: CCTGCAGG)
+  -n NT1, --nt1 NT1     nucleotide used to destory the 1st re site at pos1 position (default: A)
+  -p POS1, --pos1 POS1  position of the 1st re site to be mutated (1-based) (default: 1)
+  -R RESITE2, --resite2 RESITE2
+                        set the 2nd re site (default: GAATTC)
+  -N NT2, --nt2 NT2     nucleotide used to destory the 2nd re site at pos2 position (default: T)
+  -P POS2, --pos2 POS2  position of the 2st re site to be mutated (1-based) (default: 1)
+  -l LEFT_FLANKING, --left-flanking LEFT_FLANKING
+                        left-flanking sequence (default: CAACT)
+  -f RIGHT_FLANKING, --right-flanking RIGHT_FLANKING
+                        right-flanking sequence (default: CCTGC)
+  -o OUTPUT, --output OUTPUT
+                        output file name (default: mpra_elements_modified_output.txt)
+  -x, --remove-re-elements
+                        remove elements containing RE sites instead of modifying them (default: False)
+  -v, --verbose         enable verbose (INFO-level) logging (default: False)
+```
+
+Run `modify_re_sites.py` on the elements file generated above. Use `-v` to log
+what was found, modified, or excluded:
+
+```
+$ python mpra_variant_designer/modify_re_sites.py -v mpra_elements_output.txt
+```
+
+This generates `mpra_elements_modified_output.txt`. This step is optional but
+recommended — use the modified output in place of `mpra_elements_output.txt`
+for all subsequent steps.
 
 ### Generate barcodes for MPRA elements
 
