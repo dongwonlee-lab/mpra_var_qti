@@ -15,7 +15,7 @@ modulating QT interval variation.
 ## Requirements
 
 We have Python3 scripts for generating MPRA oligo sequences (MPRA Variant
-Disigner), and Jupyter Notebooks for MPRAalyze analyses in R.
+Designer), and Jupyter Notebooks for MPRAnalyze analyses in R.
 
  * Python >= 3.7
  * R >= 4.x
