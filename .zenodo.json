@@ -1,0 +1,10 @@
+{
+  "title": "mpra_var_qti: MPRA oligo design and analysis code for QT interval GWAS variants",
+  "upload_type": "software",
+  "license": "GPL-3.0",
+  "creators": [
+    {"name": "Lee, Dongwon"},
+    {"name": "Kannan, Jeerthi"}
+  ],
+  "description": "Code for MPRA oligo design and MPRA data analysis, accompanying the paper on functional enhancer variants at QT interval GWAS loci."
+}
