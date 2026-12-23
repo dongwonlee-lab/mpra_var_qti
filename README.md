@@ -1,13 +1,16 @@
 ﻿
 # MPRA for QT-interval associated variants
 
-This is the repository for codes to replicate the MPRA experiment and analyses
-published in the following manuscript:
+This repository contains the code for MPRA oligo design and the MPRA data
+analyses in the following manuscript:
 
-Dongwon Lee, Lavanya Gunamalai, Jeerthi Kannan, Kyla Vickery, Or Yaacov,
-Ana C. Onuchic-Whitford, Aravinda Chakravarti, and Ashish Kapoor.
-Massively parallel reporter assays identify functional enhancer variants at QT interval GWAS loci.
-*in prep*.
+Dongwon Lee, Lavanya Gunamalai, Jeerthi Kannan, Kyla Vickery,
+Cassandra Ratliff, Alejandra V. Limeta, Ernesto R. Sanchez, 
+Or Yaacov, Ana C. Onuchic-Whitford, Francisco Altamirano,
+Aravinda Chakravarti, and Ashish Kapoor.
+Massively parallel reporter assays identify functional enhancer variants 
+modulating QT interval variation.
+*Nature Communications*, accepted in principle (2026).
 
 ## Requirements
 
